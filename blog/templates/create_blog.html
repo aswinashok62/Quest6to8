@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Blog</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <label>Title:</label><br>
+  <input type="text" name="title" required><br><br>
+
+  <label>Image (optional):</label><br>
+  <input type="file" name="image"><br><br>
+
+  <label>Content:</label><br>
+  <textarea name="content" rows="6" required></textarea><br><br>
+
+  <button type="submit">Publish</button>
+</form>
+
+{% endblock %}

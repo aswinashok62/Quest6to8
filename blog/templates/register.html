@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Account</h2>
+
+{% if messages %}
+  {% for msg in messages %}
+    <p style="color:green;">{{ msg }}</p>
+  {% endfor %}
+{% endif %}
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <button type="submit">Register</button>
+</form>
+<br>
+<p>Already have an account? <a href="/login/">Login</a></p>
+
+{% endblock %}

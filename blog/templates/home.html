@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Blogs</h2>
+
+{% for blog in blogs %}
+<div style="border:1px solid #ccc; padding:10px; margin-bottom:15px;">
+    <h3>{{ blog.title }}</h3>
+
+    {% if blog.image %}
+    <img src="{{ blog.image.url }}" width="300" alt="{{ blog.title }}" style="display:block; margin-bottom:10px;">
+    {% endif %}
+
+    <p>{{ blog.content|slice:":200" }}...</p>
+    <p>By {{ blog.author }}</p>
+    <h3><a href="/blog/{{ blog.id }}/">{{ blog.title }}</a></h3>
+
+
+    {% if user.is_authenticated and blog.author == user %}
+    <a href="/edit/{{ blog.id }}/">Edit</a> |
+    <a href="/delete/{{ blog.id }}/">Delete</a>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}

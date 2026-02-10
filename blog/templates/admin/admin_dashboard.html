@@ -1,0 +1,70 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<h3>Total Blogs: {{ blogs.count }}</h3>
+<h3>Registered Users: {{ users.count }}</h3>
+
+<hr>
+
+<h2>All Blogs</h2>
+<table>
+    <tr>
+        <th>Image</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Actions</th>
+    </tr>
+    {% for b in blogs %}
+    <tr>
+        <td>
+            {% if b.image %}
+                <img src="{{ b.image.url }}" width="50" height="50" alt="{{ b.title }}">
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>
+            <a href="/custom-admin/edit_blog/{{ b.id }}/">Edit</a> |
+            <a href="/delete/{{ b.id }}/">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h2>Users</h2>
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+            {% if u.is_active %}
+                Active
+            {% else %}
+                Blocked
+            {% endif %}
+        </td>
+        <td>
+            {% if u.is_active %}
+                <a href="/custom-admin/block_user/{{ u.id }}/">Block</a> |
+            {% else %}
+                <a href="/custom-admin/unblock_user/{{ u.id }}/">Unblock</a> |
+            {% endif %}
+            <a href="/custom-admin/delete_user/{{ u.id }}/">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
